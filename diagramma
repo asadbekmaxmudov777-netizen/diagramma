@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2035-yilda O'zbekistonning tashqi savdo aylanmasi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#060B19',
+                            card: '#0F172A',
+                            border: '#1E293B',
+                            cyan: '#06B6D4',
+                            blue: '#3B82F6',
+                            amber: '#F59E0B',
+                            orange: '#EA580C',
+                            emerald: '#10B981'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #060B19;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.08) 0px, transparent 50%),
+                radial-gradient(at 50% 100%, rgba(59, 130, 246, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #F8FAFC;
+        }
+        
+        .glass-card {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .glow-cyan {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.15);
+        }
+
+        .glow-amber {
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.15);
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        @media (max-width: 640px) {
+            .chart-container {
+                height: 320px;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #06B6D4; 
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+    <!-- Asosiy konteyner -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        
+        <!-- Sarlavha qismi (Header) -->
+        <header class="mb-8 sm:mb-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-800/80 pb-6">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold tracking-wider uppercase mb-3">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+                    Kelajak Iqtisodiyoti • Taqdimot
+                </div>
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-cyan-100 to-blue-400 bg-clip-text text-transparent">
+                    2035-yilda O'zbekistonning tashqi savdo aylanmasi
+                </h1>
+                <p class="mt-2 text-slate-400 text-sm sm:text-base max-w-2xl">
+                    Yuqori texnologiyalar, sun'iy intellekt, yashil energiya va kosmik tizimlar davridagi eksport va import ko'rsatkichlarining tahliliy diagrammasi.
+                </p>
+            </div>
+            <div class="flex items-center gap-3 self-start md:self-center">
+                <span class="px-4 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-xs sm:text-sm text-slate-300 font-medium flex items-center gap-2">
+                    <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    O'lchov birligi: AQSH mlrd dollari ($)
+                </span>
+            </div>
+        </header>
+
+        <!-- KPI Kartochkalari -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8">
+            <!-- Umumiy aylanma -->
+            <div class="glass-card rounded-2xl p-5 relative overflow-hidden group hover:border-blue-500/50 transition-all duration-300">
+                <div class="absolute -right-6 -top-6 w-24 h-24 bg-blue-500/10 rounded-full blur-xl group-hover:bg-blue-500/20 transition-all"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-slate-400 text-xs font-semibold uppercase tracking-wider">Umumiy aylanma</span>
+                    <div class="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <h2 class="text-3xl font-bold text-white">$168.0</h2>
+                    <span class="text-sm font-medium text-blue-400">mlrd</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-400">2021-yilga nisbatan 4 barobar ko'p</p>
+            </div>
+
+            <!-- Eksport -->
+            <div class="glass-card glow-cyan rounded-2xl p-5 relative overflow-hidden group hover:border-cyan-400/50 transition-all duration-300">
+                <div class="absolute -right-6 -top-6 w-24 h-24 bg-cyan-500/10 rounded-full blur-xl group-hover:bg-cyan-500/20 transition-all"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-cyan-400 text-xs font-semibold uppercase tracking-wider">Eksport hajmi</span>
+                    <div class="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <h2 class="text-3xl font-bold text-white">$92.0</h2>
+                    <span class="text-sm font-medium text-cyan-400">mlrd</span>
+                </div>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-xs font-semibold">54.8% ulush</span>
+                    <span class="text-xs text-slate-400">umumiy savdodan</span>
+                </div>
+            </div>
+
+            <!-- Import -->
+            <div class="glass-card glow-amber rounded-2xl p-5 relative overflow-hidden group hover:border-amber-400/50 transition-all duration-300">
+                <div class="absolute -right-6 -top-6 w-24 h-24 bg-amber-500/10 rounded-full blur-xl group-hover:bg-amber-500/20 transition-all"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-amber-400 text-xs font-semibold uppercase tracking-wider">Import hajmi</span>
+                    <div class="p-2 rounded-lg bg-amber-500/10 text-amber-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6"></path></svg>
+                    </div>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <h2 class="text-3xl font-bold text-white">$76.0</h2>
+                    <span class="text-sm font-medium text-amber-400">mlrd</span>
+                </div>
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-xs font-semibold">45.2% ulush</span>
+                    <span class="text-xs text-slate-400">umumiy savdodan</span>
+                </div>
+            </div>
+
+            <!-- Savdo saldosi -->
+            <div class="glass-card rounded-2xl p-5 relative overflow-hidden group hover:border-emerald-500/50 transition-all duration-300">
+                <div class="absolute -right-6 -top-6 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl group-hover:bg-emerald-500/20 transition-all"></div>
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-emerald-400 text-xs font-semibold uppercase tracking-wider">Savdo saldosi</span>
+                    <div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                </div>
+                <div class="flex items-baseline gap-2">
+                    <h2 class="text-3xl font-bold text-emerald-400">+$16.0</h2>
+                    <span class="text-sm font-medium text-emerald-300">mlrd</span>
+                </div>
+                <p class="mt-2 text-xs text-slate-400">Ijobiy balans (Eksport > Import)</p>
+            </div>
+        </section>
+
+        <!-- Asosiy Diagramma Bo'limi -->
+        <section class="glass-card rounded-2xl p-5 sm:p-7 mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
+                <div>
+                    <h2 class="text-xl font-bold text-white flex items-center gap-2">
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        Sohalar kesimida Eksport va Import diagrammasi
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Ustunlar ustiga sichqonchani olib boring yoki bosing — aniq miqdor va farqni ko'rasiz.
+                    </p>
+                </div>
+
+                <!-- Filtr tugmalari -->
+                <div class="flex flex-wrap items-center gap-2 bg-slate-900/80 p-1.5 rounded-xl border border-slate-700/80">
+                    <button onclick="filterData('all')" id="btn-all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                        Barchasi (9)
+                    </button>
+                    <button onclick="filterData('export')" id="btn-export" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white border border-transparent">
+                        Eksport ustun sohalar
+                    </button>
+                    <button onclick="filterData('import')" id="btn-import" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white border border-transparent">
+                        Import ustun sohalar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ranglar legendasi -->
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-6 mb-4 text-xs sm:text-sm font-medium">
+                <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-t from-blue-600 to-cyan-400 inline-block shadow-[0_0_8px_rgba(6,182,212,0.6)]"></span>
+                    <span class="text-slate-200">Eksport (AQSH mlrd $)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="w-3.5 h-3.5 rounded bg-gradient-to-t from-orange-600 to-amber-400 inline-block shadow-[0_0_8px_rgba(245,158,11,0.6)]"></span>
+                    <span class="text-slate-200">Import (AQSH mlrd $)</span>
+                </div>
+            </div>
+
+            <!-- Chart.js Canvas -->
+            <div class="chart-container">
+                <canvas id="tradeChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Taqdimot xulosasi (3 ta savolga aniq javoblar) -->
+        <section class="glass-card rounded-2xl p-6 mb-8 border-l-4 border-l-cyan-500">
+            <h2 class="text-lg sm:text-xl font-bold text-white mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                2035-yil xulosasi (Topshiriq savollariga javoblar)
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-slate-900/60 rounded-xl p-4 border border-slate-800">
+                    <div class="text-cyan-400 text-xs font-bold uppercase mb-1.5">1-savol javobi</div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        2035-yilda O'zbekistonning umumiy tashqi savdo aylanmasi qiymati <strong class="text-white">$168.0 mlrd AQSH dollarini</strong> tashkil etadi. Bu mamlakatning yuqori texnologiyali sanoat markaziga aylanganini ko'rsatadi.
+                    </p>
+                </div>
+                <div class="bg-slate-900/60 rounded-xl p-4 border border-slate-800">
+                    <div class="text-amber-400 text-xs font-bold uppercase mb-1.5">2-savol javobi</div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Tashqi savdoning <strong class="text-cyan-300">$92.0 mlrd (54.8%)</strong> qismi <strong class="text-white">eksportga</strong>, qolgan <strong class="text-amber-300">$76.0 mlrd (45.2%)</strong> qismi esa <strong class="text-white">importga</strong> to'g'ri keladi. Ijobiy saldo: <strong class="text-emerald-400">+$16.0 mlrd</strong>.
+                    </p>
+                </div>
+                <div class="bg-slate-900/60 rounded-xl p-4 border border-slate-800">
+                    <div class="text-blue-400 text-xs font-bold uppercase mb-1.5">3-savol javobi</div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Asosiy eksportimiz <strong class="text-white">AI robotlar ($18.0 mlrd)</strong>, <strong class="text-white">uchar elektromobillar ($14.5 mlrd)</strong> va <strong class="text-white">IT-xizmatlardir ($13.0 mlrd)</strong>. Asosiy import esa kvant chiplar va kosmik tizimlardir.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Batafsil sohalar kartochkalari -->
+        <section>
+            <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg sm:text-xl font-bold text-white">Kelajak tovarlari va xizmatlari tafsiloti</h2>
+                <span id="items-count" class="text-xs font-medium text-slate-400 bg-slate-800/80 px-3 py-1 rounded-full">9 ta soha</span>
+            </div>
+            <div id="categories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-6 border-t border-slate-800/80 text-center text-xs text-slate-500">
+            <p>2035-yil O'zbekiston tashqi savdo aylanmasi bo'yicha o'quv taqdimot-dashboardi • Barcha ko'rsatkichlar AQSH mlrd dollarida keltirilgan.</p>
+        </footer>
+    </div>
+
+    <script>
+        // 2035-yil uchun futuristik ma'lumotlar bazasi
+        const tradeData = [
+            {
+                id: 1,
+                name: "Uchar elektromobillar va dron-taksilar",
+                shortName: "Uchar avtomobillar",
+                export: 14.5,
+                import: 6.0,
+                icon: "🚁",
+                desc: "Shahar ichi havo transporti, elektr VTOL uchar mashinalari va yuk tashuvchi avtonom dronlar."
+            },
+            {
+                id: 2,
+                name: "Sun'iy intellekt va aqlli robotlar",
+                shortName: "AI va robotlar",
+                export: 18.0,
+                import: 11.5,
+                icon: "🤖",
+                desc: "Sanoat robototexnikasi, neyrotarmoq algoritmlari va maishiy yordamchi gumanoid robotlar."
+            },
+            {
+                id: 3,
+                name: "Yashil energiya va vodorod",
+                shortName: "Yashil energiya",
+                export: 12.5,
+                import: 3.5,
+                icon: "⚡",
+                desc: "Quyosh-vodorod stansiyalari, yangi avlod batareyalari va eksportbop toza elektr energiyasi."
+            },
+            {
+                id: 4,
+                name: "Kvant texnologiyalar va mikrosxemalar",
+                shortName: "Kvant chiplar",
+                export: 6.0,
+                import: 16.5,
+                icon: "💻",
+                desc: "Ultra-tezkor kvant protsessorlari, neyrochiplar va yuqori aniqlikdagi sensor mikrosxemalar."
+            },
+            {
+                id: 5,
+                name: "Biotexnologiya va nano-dori vositalari",
+                shortName: "Biotexnologiya",
+                export: 8.5,
+                import: 9.0,
+                icon: "🧬",
+                desc: "Gen injeneriyasi, individual nano-preparatlar va aqlli tibbiy diagnostika uskunalari."
+            },
+            {
+                id: 6,
+                name: "Kosmik tizimlar va sun'iy yo'ldoshlar",
+                shortName: "Kosmik tizimlar",
+                export: 4.5,
+                import: 10.5,
+                icon: "🛰️",
+                desc: "Kichik orbital sun'iy yo'ldoshlar, aloqa tizimlari va kosmik monitoring qurilmalari."
+            },
+            {
+                id: 7,
+                name: "Smart-qishloq xo'jaligi mahsulotlari",
+                shortName: "Smart-agro",
+                export: 11.0,
+                import: 2.5,
+                icon: "🌱",
+                desc: "Vertikal fermalar mahsulotlari, gidroponika va ekologik toza organik oziq-ovqatlar."
+            },
+            {
+                id: 8,
+                name: "Raqamli xizmatlar va IT-eksport",
+                shortName: "IT-eksport",
+                export: 13.0,
+                import: 5.5,
+                icon: "🌐",
+                desc: "Bulutli hisoblash, kiberxavfsizlik tizimlari, VR/AR olamlar va dasturiy ta'minot."
+            },
+            {
+                id: 9,
+                name: "Yangi avlod kompozit materiallari",
+                shortName: "Kompozitlar",
+                export: 4.0,
+                import: 11.0,
+                icon: "🛡️",
+                desc: "Grafen asosidagi yengil qotishmalar, 3D-bosma qurilish materiallari va aqlli matolar."
+            }
+        ];
+
+        let tradeChart = null;
+        let currentFilter = 'all';
+
+        // Diagrammani yaratish va yangilash funksiyasi
+        function renderChart(data) {
+            const ctx = document.getElementById('tradeChart').getContext('2d');
+
+            // Oldingi diagrammani o'chirish
+            if (tradeChart) {
+                tradeChart.destroy();
+            }
+
+            // Neon gradient ranglar
+            const exportGradient = ctx.createLinearGradient(0, 0, 0, 400);
+            exportGradient.addColorStop(0, '#22D3EE'); // Cyan 400
+            exportGradient.addColorStop(1, '#2563EB'); // Blue 600
+
+            const importGradient = ctx.createLinearGradient(0, 0, 0, 400);
+            importGradient.addColorStop(0, '#FBBF24'); // Amber 400
+            importGradient.addColorStop(1, '#EA580C'); // Orange 600
+
+            tradeChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: data.map(item => item.shortName),
+                    datasets: [
+                        {
+                            label: 'Eksport',
+                            data: data.map(item => item.export),
+                            backgroundColor: exportGradient,
+                            borderColor: '#22D3EE',
+                            borderWidth: 1,
+                            borderRadius: 6,
+                            borderSkipped: false,
+                            barPercentage: 0.8,
+                            categoryPercentage: 0.72
+                        },
+                        {
+                            label: 'Import',
+                            data: data.map(item => item.import),
+                            backgroundColor: importGradient,
+                            borderColor: '#F59E0B',
+                            borderWidth: 1,
+                            borderRadius: 6,
+                            borderSkipped: false,
+                            barPercentage: 0.8,
+                            categoryPercentage: 0.72
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            display: false // Yuqorida maxsus legenda ishlatildi
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.95)',
+                            titleColor: '#F8FAFC',
+                            bodyColor: '#CBD5E1',
+                            borderColor: '#334155',
+                            borderWidth: 1,
+                            padding: 12,
+                            cornerRadius: 10,
+                            displayColors: true,
+                            callbacks: {
+                                title: function(items) {
+                                    const idx = items[0].dataIndex;
+                                    return data[idx].icon + ' ' + data[idx].name;
+                                },
+                                label: function(context) {
+                                    return ` ${context.dataset.label}: $${context.parsed.y.toFixed(1)} mlrd`;
+                                },
+                                afterBody: function(items) {
+                                    const idx = items[0].dataIndex;
+                                    const exp = data[idx].export;
+                                    const imp = data[idx].import;
+                                    const diff = exp - imp;
+                                    const sign = diff >= 0 ? '+' : '';
+                                    return `\n Farq (Saldo): ${sign}$${diff.toFixed(1)} mlrd`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false
+                            },
+                            ticks: {
+                                color: '#94A3B8',
+                                font: {
+                                    family: 'Inter',
+                                    size: 11,
+                                    weight: '500'
+                                },
+                                maxRotation: 25,
+                                minRotation: 0
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 20,
+                            grid: {
+                                color: 'rgba(51, 65, 85, 0.45)',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                color: '#94A3B8',
+                                font: {
+                                    family: 'Inter',
+                                    size: 11
+                                },
+                                callback: function(value) {
+                                    return '$' + value + ' mlrd';
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 600,
+                        easing: 'easeOutQuart'
+                    }
+                }
+            });
+        }
+
+        // Kartochkalar ro'yxatini chizish
+        function renderCards(data) {
+            const grid = document.getElementById('categories-grid');
+            const countLabel = document.getElementById('items-count');
+            countLabel.textContent = `${data.length} ta soha`;
+
+            grid.innerHTML = data.map(item => {
+                const diff = item.export - item.import;
+                const isExportDominant = diff >= 0;
+                const badgeClass = isExportDominant 
+                    ? 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30' 
+                    : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+                const badgeText = isExportDominant 
+                    ? `Eksport +$${diff.toFixed(1)} mlrd` 
+                    : `Import +$${Math.abs(diff).toFixed(1)} mlrd`;
+
+                const total = item.export + item.import;
+                const expPercent = Math.round((item.export / total) * 100);
+                const impPercent = 100 - expPercent;
+
+                return `
+                    <div class="glass-card rounded-2xl p-5 flex flex-col justify-between hover:border-slate-500/80 transition-all duration-300 hover:-translate-y-0.5">
+                        <div>
+                            <div class="flex items-start justify-between gap-3 mb-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-11 h-11 rounded-xl bg-slate-800/90 border border-slate-700 flex items-center justify-center text-2xl">
+                                        ${item.icon}
+                                    </div>
+                                    <div>
+                                        <h3 class="text-sm font-bold text-white leading-snug">${item.name}</h3>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-xs text-slate-400 leading-relaxed mb-4">
+                                ${item.desc}
+                            </p>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between text-xs font-semibold mb-2">
+                                <span class="text-cyan-400">Eksport: $${item.export.toFixed(1)} mlrd</span>
+                                <span class="text-amber-400">Import: $${item.import.toFixed(1)} mlrd</span>
+                            </div>
+                            <!-- Nisbat chizig'i -->
+                            <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden flex mb-3">
+                                <div style="width: ${expPercent}%" class="bg-gradient-to-r from-blue-500 to-cyan-400 h-full"></div>
+                                <div style="width: ${impPercent}%" class="bg-gradient-to-r from-amber-400 to-orange-500 h-full"></div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] text-slate-500 font-medium">Jami: $${total.toFixed(1)} mlrd</span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${badgeClass}">
+                                    ${badgeText}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Filtr tugmalarini boshqarish
+        function filterData(type) {
+            currentFilter = type;
+            
+            // Tugmalar dizaynini yangilash
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-400 hover:text-white border border-transparent';
+            });
+
+            const activeBtn = document.getElementById(`btn-${type}`);
+            if (type === 'all') {
+                activeBtn.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-cyan-500/20 text-cyan-300 border border-cyan-500/40';
+            } else if (type === 'export') {
+                activeBtn.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-blue-500/20 text-blue-300 border border-blue-500/40';
+            } else {
+                activeBtn.className = 'filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all bg-amber-500/20 text-amber-300 border border-amber-500/40';
+            }
+
+            let filtered = tradeData;
+            if (type === 'export') {
+                filtered = tradeData.filter(item => item.export >= item.import);
+            } else if (type === 'import') {
+                filtered = tradeData.filter(item => item.import > item.export);
+            }
+
+            renderChart(filtered);
+            renderCards(filtered);
+        }
+
+        // Sahifa yuklanganda ishga tushirish
+        window.onload = function() {
+            renderChart(tradeData);
+            renderCards(tradeData);
+        };
+    </script>
+</body>
+</html>
